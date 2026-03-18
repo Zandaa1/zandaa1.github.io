@@ -1,47 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins">
-    <title>Document</title>
+    <meta name="description" content="Portfolio of Jason 'Zandaa' Mangahas, BSIT student and CompTIA ITF+ certified. Showcasing web development, systems administration, and production engineering projects.">
+    <meta property="og:title" content="Jason 'Zandaa' Mangahas | Portfolio">
+    <meta property="og:description" content="Web development, systems administration, and multimedia production portfolio.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="img/me.png">
+    <title>Jason Zandaa Mangahas | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body,
+        :root {
+            --bg: #f7f5f1;
+            --paper: #fffdf8;
+            --ink: #1f1d19;
+            --muted: #6c665d;
+            --line: #ded7ca;
+            --accent: #a14c2c;
+            --accent-soft: #f3e2d8;
+        }
+
         html {
-            height: 100%;
-            margin: 0;
+            scroll-behavior: smooth;
         }
 
-        header {
-            /* The image used */
-            background: linear-gradient(to top, #00000093, #5a5b99cc), url(https://testzandaa.s3.us-east-005.backblazeb2.com/background.jpg) no-repeat top center;
-
-            /* Full height */
-            height: 100%;
-
-            /* Center and scale the image nicely */
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-            overflow: hidden;
+        body {
+            background: radial-gradient(circle at 20% 10%, #fff7e8 0%, transparent 35%),
+                        radial-gradient(circle at 80% 20%, #f6eee2 0%, transparent 30%),
+                        var(--bg);
+            color: var(--ink);
+            font-family: "Manrope", "Segoe UI", sans-serif;
         }
 
+        h1,
+        h2,
+        h3 {
+            font-family: "Fraunces", Georgia, serif;
+            letter-spacing: -0.02em;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.2;
+            background-image: radial-gradient(#000 0.35px, transparent 0.35px);
+            background-size: 4px 4px;
+            mix-blend-mode: soft-light;
+            z-index: -1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 550ms ease, transform 550ms ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .focus-ring:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
     </style>
 </head>
+<body class="min-h-screen leading-relaxed">
+    <div class="grain" aria-hidden="true"></div>
 
-<body>
+    <a href="#main-content" class="focus-ring sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 bg-[var(--paper)] border border-[var(--line)] px-4 py-2 rounded-md">Skip to content</a>
 
-    <header>
-
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg)]/90 border-b border-[var(--line)]">
+        <nav class="max-w-6xl mx-auto px-5 md:px-8 py-4" aria-label="Primary">
+            <div class="flex items-center justify-between">
+                <a href="#hero" class="focus-ring font-bold text-lg tracking-tight">Jason Zandaa Mangahas</a>
+                <button id="menuButton" class="focus-ring md:hidden border border-[var(--line)] px-3 py-1.5 rounded-md text-sm" aria-expanded="false" aria-controls="mobileMenu">
+                    Menu
+                </button>
+                <ul class="hidden md:flex items-center gap-7 text-sm">
+                    <li><a class="focus-ring hover:text-[var(--accent)]" href="#about">About</a></li>
+                    <li><a class="focus-ring hover:text-[var(--accent)]" href="#skills">Skills</a></li>
+                    <li><a class="focus-ring hover:text-[var(--accent)]" href="#projects">Projects</a></li>
+                    <li><a class="focus-ring hover:text-[var(--accent)]" href="#experience">Experience</a></li>
+                    <li><a class="focus-ring hover:text-[var(--accent)]" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <ul id="mobileMenu" class="hidden md:hidden pt-4 pb-1 space-y-3 text-sm">
+                <li><a class="focus-ring block hover:text-[var(--accent)]" href="#about">About</a></li>
+                <li><a class="focus-ring block hover:text-[var(--accent)]" href="#skills">Skills</a></li>
+                <li><a class="focus-ring block hover:text-[var(--accent)]" href="#projects">Projects</a></li>
+                <li><a class="focus-ring block hover:text-[var(--accent)]" href="#experience">Experience</a></li>
+                <li><a class="focus-ring block hover:text-[var(--accent)]" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
+    <main id="main-content" class="max-w-6xl mx-auto px-5 md:px-8 pb-16">
+        <section id="hero" class="reveal pt-16 md:pt-24 pb-14 md:pb-20">
+            <div class="grid md:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+                <div>
+                    <p class="uppercase tracking-[0.2em] text-xs text-[var(--muted)] mb-4">Portfolio</p>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold mb-6">Hi, I'm Jason "Zandaa" Mangahas.</h1>
+                    <p class="text-lg md:text-xl text-[var(--muted)] max-w-2xl">BSIT student at the Philippine Women's University | CompTIA ITF+ Certified.</p>
+                    <div class="flex flex-wrap gap-3 mt-8">
+                        <a class="focus-ring inline-flex items-center justify-center px-5 py-3 bg-[var(--ink)] text-[var(--paper)] rounded-md hover:opacity-90 transition" href="#projects">View My Work</a>
+                        <a class="focus-ring inline-flex items-center justify-center px-5 py-3 border border-[var(--line)] bg-[var(--paper)] rounded-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition" href="mailto:zandaa.esports@gmail.com">Contact Me</a>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <figure class="bg-[var(--paper)] border border-[var(--line)] rounded-2xl p-4 sm:p-5 shadow-sm">
+                        <img src="img/me.png" alt="Portrait of Jason Mangahas" class="w-full max-h-[560px] object-contain rounded-xl bg-[var(--paper)]" loading="lazy">
+                        <figcaption class="text-sm text-[var(--muted)] mt-3">Building practical systems for classrooms, events, and production environments.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
 
+        <section id="about" class="reveal py-12 md:py-16 border-t border-[var(--line)]">
+            <div class="grid md:grid-cols-12 gap-8">
+                <h2 class="md:col-span-4 text-3xl md:text-4xl font-semibold">About Me</h2>
+                <div class="md:col-span-8 space-y-6">
+                    <p class="text-[1.05rem]">I focus on web development, systems administration, and technical troubleshooting with an emphasis on reliable, maintainable IT environments. My work combines software delivery with operations discipline, helping teams ship usable tools and keep systems running smoothly.</p>
+                    <div class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-2">The Plus Factor</h3>
+                        <p class="text-[var(--muted)]">I also bring secondary experience in Adobe Creative Suite and live production workflows, allowing me to bridge technical implementation with visual communication and real-time event support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section id="skills" class="reveal py-12 md:py-16 border-t border-[var(--line)]">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8">Skills Grid</h2>
+            <div class="grid md:grid-cols-3 gap-5">
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">Development</h3>
+                    <ul class="space-y-2 text-[var(--muted)]">
+                        <li>Full-stack Development</li>
+                        <li>Web Development</li>
+                        <li>Tailwind CSS</li>
+                        <li>PHP</li>
+                        <li>Laravel</li>
+                        <li>MySQL</li>
+                    </ul>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">Infrastructure and Hardware</h3>
+                    <ul class="space-y-2 text-[var(--muted)]">
+                        <li>Systems Administration</li>
+                        <li>Network Fundamentals</li>
+                        <li>Computer Maintenance</li>
+                        <li>OpenWrt Configuration</li>
+                    </ul>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">Multimedia and Broadcasting</h3>
+                    <ul class="space-y-2 text-[var(--muted)]">
+                        <li>Multimedia and Production</li>
+                        <li>OBS</li>
+                        <li>vMix</li>
+                        <li>Adobe Suite</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
+        <section id="projects" class="reveal py-12 md:py-16 border-t border-[var(--line)]">
+            <div class="flex items-end justify-between gap-4 mb-8">
+                <h2 class="text-3xl md:text-4xl font-semibold">Featured Projects</h2>
+                <p class="text-sm text-[var(--muted)]">Repository links currently point to your GitHub profile.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6 hover:-translate-y-1 transition">
+                    <h3 class="text-2xl font-semibold mb-3">PWU MyCo-Pilot</h3>
+                    <p class="text-sm text-[var(--muted)] mb-3">Tech: JavaScript, API Integration, Education Tools</p>
+                    <p class="mb-5">An AI companion integrating with the Google Classroom API to provide students with contextual assistance based on course-specific data.</p>
+                    <a class="focus-ring inline-flex items-center gap-2 text-[var(--accent)] hover:underline" href="https://github.com/Zandaa1" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6 hover:-translate-y-1 transition">
+                    <h3 class="text-2xl font-semibold mb-3">DatabaseQR</h3>
+                    <p class="text-sm text-[var(--muted)] mb-3">Tech: Web App, QR Scanning, Database Systems</p>
+                    <p class="mb-5">A multi-platform app for scanning hardware QR codes, giving instant access to equipment data and location tracking workflows.</p>
+                    <a class="focus-ring inline-flex items-center gap-2 text-[var(--accent)] hover:underline" href="https://github.com/Zandaa1" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6 hover:-translate-y-1 transition">
+                    <h3 class="text-2xl font-semibold mb-3">Online Examination System</h3>
+                    <p class="text-sm text-[var(--muted)] mb-3">Tech: PHP, MySQL, Secure Assessment Platform</p>
+                    <p class="mb-5">A secure online exam platform with automatic scoring, question randomization, and item analysis for improved assessment reliability.</p>
+                    <a class="focus-ring inline-flex items-center gap-2 text-[var(--accent)] hover:underline" href="https://github.com/Zandaa1" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6 hover:-translate-y-1 transition">
+                    <h3 class="text-2xl font-semibold mb-3">Event and Queue Systems</h3>
+                    <p class="text-sm text-[var(--muted)] mb-3">Tech: QR Systems, Computer Vision, Event Operations</p>
+                    <p class="mb-5">A combined showcase of a gamified PWU Points QR system and a YOLOv8 queue tracker to optimize event attendance and flow management.</p>
+                    <a class="focus-ring inline-flex items-center gap-2 text-[var(--accent)] hover:underline" href="https://github.com/Zandaa1" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience" class="reveal py-12 md:py-16 border-t border-[var(--line)]">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-8">Leadership and Experience</h2>
+            <div class="space-y-5">
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-2xl font-semibold mb-2">PWU Esports Production and Broadcast</h3>
+                    <p class="text-[var(--muted)]">Engineered high-stability network infrastructure and signal routing with VDO.ninja and vMix for Mobile Legends tournaments, while integrating Google Sheets pipelines for live production data.</p>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-2xl font-semibold mb-2">ITSOC Leadership</h3>
+                    <p class="text-[var(--muted)]">Progressed into VP and President roles, coordinating technical workshops, guiding peer teams, and managing systems administration projects within student initiatives.</p>
+                </article>
+                <article class="bg-[var(--paper)] border border-[var(--line)] rounded-xl p-6">
+                    <h3 class="text-2xl font-semibold mb-2">PWU-IT Department Work Immersion</h3>
+                    <p class="text-[var(--muted)]">Performed hardware maintenance, health checks, and inventory management in practical support operations, strengthening reliability and documentation discipline.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="reveal py-12 md:py-16 border-t border-[var(--line)]">
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6">Contact</h2>
+            <p class="max-w-2xl text-[var(--muted)] mb-6">If you want to collaborate on development, systems, or production projects, I am open to opportunities and student-industry collaborations.</p>
+            <div class="flex flex-wrap gap-3">
+                <a class="focus-ring inline-flex items-center justify-center px-5 py-3 bg-[var(--ink)] text-[var(--paper)] rounded-md hover:opacity-90 transition" href="mailto:zandaa.esports@gmail.com">zandaa.esports@gmail.com</a>
+                <a class="focus-ring inline-flex items-center justify-center px-5 py-3 border border-[var(--line)] bg-[var(--paper)] rounded-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition" href="https://github.com/Zandaa1" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="focus-ring inline-flex items-center justify-center px-5 py-3 border border-[var(--line)] bg-[var(--paper)] rounded-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition" href="https://www.linkedin.com/in/jason-alexander-manghas-983010316/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[var(--line)]">
+        <div class="max-w-6xl mx-auto px-5 md:px-8 py-6 text-sm text-[var(--muted)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <p>Copyright 2026 Jason "Zandaa" Mangahas. All rights reserved.</p>
+            <p>Built with Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuButton = document.getElementById("menuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuButton.addEventListener("click", () => {
+            const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+            menuButton.setAttribute("aria-expanded", String(!isExpanded));
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                menuButton.setAttribute("aria-expanded", "false");
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reducedMotion) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+        } else {
+            document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
+        }
+    </script>
 </body>
-
 </html>
